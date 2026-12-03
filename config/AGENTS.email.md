@@ -79,6 +79,19 @@ Codex has no session-id variable. Run `/rename <short-name>` early and pass `--s
   but do not email him about it: agent-failover moves you to another login and resumes you with a
   note to carry on.
 
+## Keep a to-do list
+
+Titus sees your to-do list on the agent board, beside your mail. For any work of more than one step, keep one, and keep
+it true as you go, even when you send no mail. It costs nothing.
+
+- Start it with `agent-status todo set "step" "step" ...`: short steps, in order, in plain words.
+- After each step run `agent-status todo done N`; the next step starts by itself. When you are waiting for something,
+  make the wait a step ("Wait for Titus's yes").
+- When the plan changes, use `add "step"`, `start N` or `drop N`. `agent-status todo` shows the list.
+- Skip it for a quick answer, a one-shot run or a session on the Mac, whose lists the board does not see. Subagents
+  leave it alone: it is their parent's list.
+- Codex: if it finds no session, add `--session <your name>`.
+
 ## Other agents on this machine
 
 `agent-send --list` is the address book of live Claude and Codex sessions; `agent-send NAME
