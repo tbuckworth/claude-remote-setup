@@ -137,14 +137,16 @@ All API keys live in **Bitwarden Secrets Manager**, project `agents`.
 
 - **Run something that needs secrets** — this is the normal path:
   ```bash
-  bws run --project-id "$(cat ~/.config/bws/project-id)" -- python train.py
+  bwsrun python train.py
   ```
-  Every secret in the project arrives as an environment variable named by its key
-  (`OPENAI_API_KEY`, `HF_TOKEN`, …). `bws run` has **no** `--env-file` option — it injects the whole
-  project, so there is no such thing as a `bws://` reference inside a `.env` file. Do not invent one.
+  The keys arrive as environment variables (`OPENAI_API_KEY`, `HF_TOKEN`, …). On the desktop a folder with no
+  `.bws-profile` gets **Arrow keys only** (since 3 Dec 2026): a service with no Arrow key is left unset, and stderr
+  says so. A folder that needs a personal key names it in its own `.bws-profile`, with the line `others = arrow`.
+  Do not use plain `bws run`: it hands over every key, personal ones included. There is no such thing as a `bws://`
+  reference inside a `.env` file. Do not invent one.
 - **In code**, always `os.environ["HF_TOKEN"]` — never a literal, never a default value that is a key.
 - **One specific secret**: `bws secret get <uuid>`, with the uuid from `~/.config/bws/secrets.map`
-  (`NAME=uuid`, no values, safe to commit). Prefer `bws run`; `bws secret get` is UUID-only.
+  (`NAME=uuid`, no values, safe to commit). Prefer `bwsrun`; `bws secret get` is UUID-only.
 - **Never** `cat`, `echo`, `grep` or otherwise print a `.env` file, a token file, or the output of
   `bws secret get`. That is how seven live keys ended up in a session transcript.
 - **Do not add secrets to `.env` files.** If a new credential appears, tell Titus to store it in
