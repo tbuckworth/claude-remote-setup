@@ -160,6 +160,21 @@ A message starting `[cloud-watchdog wd-N]` is about something you may own. Answe
 
 Never ignore it, and never delete volumes or data because of it. Codex: add `--session <your name>`.
 
+## Experiment model calls go on API keys, never on a Claude login (Titus, 23 Dec 2026)
+
+Every model call that is part of an experiment, eval, dataset or other batch job runs on an API key: the runs, and
+also the graders, labellers, judges and summarisers around them. Never run them on a Claude login (personal or Arrow):
+not through `claude -p`, not through the Agent SDK signed in to a login, not by using subagents or workflows as graders.
+A study's graders once used up the Arrow login's 5-hour limit, billed uncapped extra usage to it and hid what the study cost.
+
+- Call the provider's API through `bwsrun` (Arrow keys by default). Record what each call cost, and count it in the
+  estimate Titus sees, the running total and the spending stop.
+- This holds even when the login has room, would be cheaper, or has just reset. Titus wants one clear cost per experiment.
+- If a script or skill you inherit uses `claude -p` for such work, move it to the API before you run it.
+- No key, or no credit: stop and ask Titus. Do not fall back to a login.
+- Not covered: your own session and its ordinary subagents (reading code, reviewing a diff), and the standing tools
+  built on `claude -p` (the orchestrator, the mail review, review hooks).
+
 ## Language for new code (Titus, 29 Oct 2026)
 
 Write new standalone tools, command-line programs, services, daemons and hooks in Rust (stable
