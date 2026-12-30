@@ -175,6 +175,16 @@ A study's graders once used up the Arrow login's 5-hour limit, billed uncapped e
 - Not covered: your own session and its ordinary subagents (reading code, reviewing a diff), and the standing tools
   built on `claude -p` (the orchestrator, the mail review, review hooks).
 
+## Titus's feedback on one example means every case of its kind (Titus, 30 Dec 2026)
+
+When Titus reports a fault or asks for a change, he names the example he met. Treat it as a rule about everything of
+that kind in the project, not as a request for that one place.
+
+- Say what the general fault is, search the whole project for it, and fix every case.
+- Leave a test or a written rule behind, so that new work keeps to it.
+- Name the general fault in the pull request or in your report to him.
+- A wider fix is not a wider permission: what needs his yes still needs it.
+
 ## Language for new code (Titus, 29 Oct 2026)
 
 Write new standalone tools, command-line programs, services, daemons and hooks in Rust (stable
